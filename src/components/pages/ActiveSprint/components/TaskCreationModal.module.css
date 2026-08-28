@@ -1,0 +1,841 @@
+/* ===== ФОРМА ===== */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0;
+  width: 100%;
+}
+
+/* ===== ID КОНТЕЙНЕР ===== */
+.idContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, #e6edfc 0%, #f0f5ff 100%);
+  border-radius: 8px;
+  border: 2px solid #0052cc;
+  box-shadow: 0 2px 8px rgba(0, 82, 204, 0.15);
+}
+
+.idLabel {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0052cc;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: rgba(0, 82, 204, 0.1);
+  padding: 2px 10px;
+  border-radius: 4px;
+}
+
+.idValue {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0052cc;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.5px;
+}
+
+/* ===== СТРОКИ ===== */
+.rowTwo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.rowFull {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+
+/* ===== ОБЕРТКА ПОЛЯ ===== */
+.fieldWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.fieldWrapper :global(.inputGroup) {
+  margin-bottom: 0;
+  width: 100%;
+}
+
+.fieldWrapper :global(.label) {
+  font-weight: 600;
+  color: #172b4d;
+  font-size: 13px;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.fieldWrapper :global(.required) {
+  color: #ff5630;
+  font-weight: 700;
+}
+
+.fieldWrapper :global(.input),
+.fieldWrapper :global(.select),
+.fieldWrapper :global(.textarea) {
+  border-radius: 6px;
+  border: 1.5px solid #dfe1e6;
+  transition: all 0.2s ease;
+  background: #ffffff;
+  width: 100%;
+  font-size: 14px;
+  padding: 8px 12px;
+  box-sizing: border-box;
+}
+
+/* Высота полей ввода */
+.fieldWrapper :global(.input),
+.fieldWrapper :global(.select) {
+  height: 40px;
+  line-height: 40px;
+  padding: 0 12px;
+}
+
+.fieldWrapper :global(.textarea) {
+  min-height: 80px;
+  padding: 8px 12px;
+  line-height: 1.5;
+  resize: vertical;
+  font-family: inherit;
+}
+
+/* Фокус и ховер */
+.fieldWrapper :global(.input):focus,
+.fieldWrapper :global(.select):focus,
+.fieldWrapper :global(.textarea):focus {
+  border-color: #0052cc;
+  box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.15);
+  outline: none;
+}
+
+.fieldWrapper :global(.input):hover,
+.fieldWrapper :global(.select):hover,
+.fieldWrapper :global(.textarea):hover {
+  border-color: #b3cff5;
+}
+
+.fieldWrapper :global(.input.error),
+.fieldWrapper :global(.select.error),
+.fieldWrapper :global(.textarea.error) {
+  border-color: #ff5630;
+  background: #fff5f3;
+}
+
+.fieldWrapper :global(.input.error):focus,
+.fieldWrapper :global(.select.error):focus,
+.fieldWrapper :global(.textarea.error):focus {
+  box-shadow: 0 0 0 3px rgba(255, 86, 48, 0.15);
+}
+
+.fieldWrapper :global(.errorMessage) {
+  color: #ff5630;
+  font-size: 12px;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+}
+
+.fieldWrapper :global(.errorMessage)::before {
+  content: '⚠️';
+  font-size: 14px;
+}
+
+/* ===== СТИЛИ ДЛЯ SELECT ===== */
+.fieldWrapper :global(.select) {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235e6c84' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+/* ===== СТИЛИ ДЛЯ MULTISELECT ===== */
+
+/* Основной контейнер мультиселекта */
+.fieldWrapper :global(.multiselectContainer) {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.fieldWrapper :global(.multiselect) {
+  border-radius: 6px;
+  border: 1.5px solid #dfe1e6;
+  transition: all 0.2s ease;
+  min-height: 80px;
+  padding: 8px 12px;
+  background: #ffffff;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 4px;
+  cursor: pointer;
+  overflow-y: auto;
+  max-height: 200px;
+}
+
+.fieldWrapper :global(.multiselect):focus-within {
+  border-color: #0052cc;
+  box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.15);
+}
+
+.fieldWrapper :global(.multiselect):hover {
+  border-color: #b3cff5;
+}
+
+.fieldWrapper :global(.multiselect.error) {
+  border-color: #ff5630;
+  background: #fff5f3;
+}
+
+.fieldWrapper :global(.multiselect.error):focus-within {
+  box-shadow: 0 0 0 3px rgba(255, 86, 48, 0.15);
+}
+
+/* Выбранные значения */
+.fieldWrapper :global(.selectedValues) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-height: 28px;
+  padding: 2px 0;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Тэги выбранных значений */
+.fieldWrapper :global(.tag) {
+  background: linear-gradient(135deg, #e6edfc 0%, #d4e2fc 100%);
+  color: #0052cc;
+  border-radius: 4px;
+  font-weight: 500;
+  padding: 2px 8px;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+.fieldWrapper :global(.tagRemove) {
+  background: transparent;
+  border: none;
+  color: #5e6c84;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0 2px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  transition: all 0.15s ease;
+}
+
+.fieldWrapper :global(.tagRemove):hover {
+  background: #ff5630;
+  color: white;
+}
+
+/* Плейсхолдер */
+.fieldWrapper :global(.placeholder) {
+  color: #b3bac5;
+  font-size: 14px;
+  padding: 4px 0;
+  flex-shrink: 0;
+}
+
+/* Стрелка */
+.fieldWrapper :global(.arrow) {
+  color: #5e6c84;
+  font-size: 12px;
+  align-self: flex-start;
+  margin-top: 4px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* ===== ВЫПАДАЮЩИЙ СПИСОК ===== */
+.fieldWrapper :global(.dropdown) {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #dfe1e6;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  max-height: 200px;
+  overflow-y: auto;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.fieldWrapper :global(.dropdown)::-webkit-scrollbar {
+  width: 4px;
+}
+
+.fieldWrapper :global(.dropdown)::-webkit-scrollbar-track {
+  background: #f4f5f7;
+  border-radius: 2px;
+}
+
+.fieldWrapper :global(.dropdown)::-webkit-scrollbar-thumb {
+  background: #b3bac5;
+  border-radius: 2px;
+}
+
+.fieldWrapper :global(.dropdown)::-webkit-scrollbar-thumb:hover {
+  background: #5e6c84;
+}
+
+/* Поиск внутри выпадающего списка */
+.fieldWrapper :global(.search) {
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  border-bottom: 1px solid #dfe1e6;
+  outline: none;
+  font-size: 14px;
+  box-sizing: border-box;
+  background: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.fieldWrapper :global(.search):focus {
+  border-bottom-color: #0052cc;
+}
+
+/* Опции выбора */
+.fieldWrapper :global(.optionsList) {
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.fieldWrapper :global(.option) {
+  padding: 8px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  transition: background 0.15s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fieldWrapper :global(.option):hover {
+  background: #f4f5f7;
+}
+
+.fieldWrapper :global(.option.selected) {
+  background: #e6edfc;
+}
+
+.fieldWrapper :global(.checkbox) {
+  width: 16px;
+  height: 16px;
+  accent-color: #0052cc;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Сообщение "Нет доступных опций" */
+.fieldWrapper :global(.noOptions) {
+  padding: 12px;
+  text-align: center;
+  color: #5e6c84;
+  font-size: 14px;
+}
+
+/* ===== ВРЕМЯ ===== */
+.timeBadgeWrapper {
+  margin-top: 4px;
+}
+
+.timeBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  background: linear-gradient(135deg, #e6edfc 0%, #d4e2fc 100%);
+  color: #0052cc;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid #b3cff5;
+  box-shadow: 0 1px 4px rgba(0, 82, 204, 0.1);
+}
+
+/* ===== СЧЕТЧИК СИМВОЛОВ ===== */
+.charCounter {
+  font-size: 12px;
+  color: #5e6c84;
+  text-align: right;
+  margin-top: 4px;
+  padding: 2px 8px;
+  background: #f8f9fa;
+  border-radius: 4px;
+  display: inline-block;
+  align-self: flex-end;
+}
+
+.charOk {
+  color: #36b37e;
+  font-weight: 600;
+}
+
+.charOk::before {
+  content: '✅ ';
+}
+
+/* ===== СПРИНТ-БАР ===== */
+.sprintBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+  flex-wrap: wrap;
+  font-size: 13px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.sprintBarIcon {
+  font-size: 18px;
+}
+
+.sprintBarLabel {
+  color: #5e6c84;
+  font-weight: 500;
+}
+
+.sprintBarValue {
+  font-weight: 700;
+  color: #172b4d;
+  background: #ffffff;
+  padding: 2px 12px;
+  border-radius: 12px;
+  border: 1px solid #dee2e6;
+}
+
+.sprintBarDivider {
+  color: #dee2e6;
+  font-size: 18px;
+}
+
+.sprintBarSuccess {
+  font-weight: 700;
+  color: #36b37e;
+  background: #e3fcef;
+  padding: 2px 12px;
+  border-radius: 12px;
+  border: 1px solid #b3e6cc;
+}
+
+.sprintBarError {
+  color: #ff5630;
+  font-weight: 600;
+  background: #fde8e5;
+  padding: 4px 14px;
+  border-radius: 12px;
+  border: 1px solid #ffb3a6;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ===== ПРЕДУПРЕЖДЕНИЕ ОБ ОТСУТСТВИИ ИСПОЛНИТЕЛЕЙ ===== */
+.noAssigneesWarning {
+  margin-top: 4px;
+  padding: 6px 12px;
+  background: #fff5e0;
+  border-radius: 4px;
+  border-left: 3px solid #ffab00;
+  font-size: 12px;
+  color: #b38600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ===== КНОПКИ ===== */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 2px solid #f0f2f5;
+  margin-top: 4px;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+
+/* Планшеты */
+@media (max-width: 1024px) {
+  .rowTwo {
+    gap: 12px;
+  }
+
+  .fieldWrapper :global(.multiselect) {
+    min-height: 70px;
+  }
+}
+
+/* Мобильные устройства */
+@media (max-width: 768px) {
+  .form {
+    gap: 12px;
+  }
+  
+  .rowTwo {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  
+  .idContainer {
+    padding: 10px 14px;
+    flex-wrap: wrap;
+  }
+  
+  .idValue {
+    font-size: 16px;
+  }
+  
+  .sprintBar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 12px 16px;
+  }
+  
+  .sprintBarDivider {
+    display: none;
+  }
+  
+  .actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .actions button {
+    width: 100%;
+  }
+  
+  .charCounter {
+    align-self: stretch;
+    text-align: center;
+  }
+
+  .noAssigneesWarning {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+
+  .fieldWrapper :global(.input),
+  .fieldWrapper :global(.select) {
+    height: 38px;
+    line-height: 38px;
+  }
+
+  .fieldWrapper :global(.textarea) {
+    min-height: 70px;
+  }
+
+  .fieldWrapper :global(.multiselect) {
+    min-height: 70px;
+    padding: 6px 10px;
+  }
+
+  .fieldWrapper :global(.dropdown) {
+    max-height: 150px;
+  }
+
+  .fieldWrapper :global(.optionsList) {
+    max-height: 120px;
+  }
+
+  .fieldWrapper :global(.tag) {
+    font-size: 11px;
+    padding: 1px 6px;
+    height: 22px;
+  }
+
+  .fieldWrapper :global(.option) {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+
+  .fieldWrapper :global(.search) {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+}
+
+/* Маленькие мобильные устройства */
+@media (max-width: 480px) {
+  .idContainer {
+    padding: 8px 12px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  
+  .idValue {
+    font-size: 14px;
+  }
+  
+  .idLabel {
+    font-size: 10px;
+    padding: 1px 8px;
+  }
+  
+  .timeBadge {
+    font-size: 12px;
+    padding: 3px 12px;
+  }
+  
+  .sprintBar {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+  
+  .sprintBarValue,
+  .sprintBarSuccess {
+    padding: 1px 10px;
+    font-size: 12px;
+  }
+
+  .fieldWrapper :global(.input),
+  .fieldWrapper :global(.select) {
+    height: 36px;
+    line-height: 36px;
+    font-size: 13px;
+  }
+
+  .fieldWrapper :global(.textarea) {
+    min-height: 60px;
+    font-size: 13px;
+  }
+
+  .fieldWrapper :global(.multiselect) {
+    min-height: 60px;
+    padding: 4px 8px;
+  }
+
+  .fieldWrapper :global(.dropdown) {
+    max-height: 130px;
+  }
+
+  .fieldWrapper :global(.optionsList) {
+    max-height: 100px;
+  }
+
+  .fieldWrapper :global(.tag) {
+    font-size: 10px;
+    padding: 1px 6px;
+    height: 20px;
+  }
+
+  .fieldWrapper :global(.option) {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+
+  .fieldWrapper :global(.checkbox) {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* ===== ТЕМНАЯ ТЕМА ===== */
+@media (prefers-color-scheme: dark) {
+  .idContainer {
+    background: linear-gradient(135deg, #1a2a4a 0%, #1a2a5a 100%);
+    border-color: #4a7acc;
+  }
+  
+  .idLabel {
+    color: #4a7acc;
+    background: rgba(74, 122, 204, 0.2);
+  }
+  
+  .idValue {
+    color: #6a9aec;
+  }
+  
+  .timeBadge {
+    background: linear-gradient(135deg, #1a2a4a 0%, #1a3a5a 100%);
+    color: #6a9aec;
+    border-color: #4a7acc;
+  }
+  
+  .sprintBar {
+    background: linear-gradient(135deg, #1a1a2e 0%, #2a2a4a 100%);
+    border-color: #3a3a5a;
+  }
+  
+  .sprintBarValue {
+    background: #1a1a2e;
+    border-color: #3a3a5a;
+    color: #e0e0e0;
+  }
+  
+  .sprintBarSuccess {
+    background: #1a3a2a;
+    border-color: #2a6a4a;
+    color: #5ab37e;
+  }
+  
+  .sprintBarError {
+    background: #3a1a1a;
+    border-color: #6a2a2a;
+    color: #ff6a4a;
+  }
+  
+  .charCounter {
+    background: #1a1a2e;
+    color: #8a8aaa;
+  }
+  
+  .charOk {
+    color: #5ab37e;
+  }
+  
+  .fieldWrapper :global(.label) {
+    color: #e0e0e0;
+  }
+  
+  .fieldWrapper :global(.input),
+  .fieldWrapper :global(.select),
+  .fieldWrapper :global(.textarea) {
+    background: #1a1a2e;
+    border-color: #3a3a5a;
+    color: #e0e0e0;
+  }
+  
+  .fieldWrapper :global(.input):focus,
+  .fieldWrapper :global(.select):focus,
+  .fieldWrapper :global(.textarea):focus {
+    border-color: #4a7acc;
+    box-shadow: 0 0 0 3px rgba(74, 122, 204, 0.2);
+  }
+  
+  .fieldWrapper :global(.input):hover,
+  .fieldWrapper :global(.select):hover,
+  .fieldWrapper :global(.textarea):hover {
+    border-color: #4a7acc;
+  }
+  
+  .fieldWrapper :global(.input.error),
+  .fieldWrapper :global(.select.error),
+  .fieldWrapper :global(.textarea.error) {
+    border-color: #ff5630;
+    background: #2a1a1a;
+  }
+
+  .fieldWrapper :global(.multiselect) {
+    background: #1a1a2e;
+    border-color: #3a3a5a;
+    color: #e0e0e0;
+  }
+
+  .fieldWrapper :global(.multiselect):focus-within {
+    border-color: #4a7acc;
+    box-shadow: 0 0 0 3px rgba(74, 122, 204, 0.2);
+  }
+
+  .fieldWrapper :global(.multiselect):hover {
+    border-color: #4a7acc;
+  }
+
+  .fieldWrapper :global(.multiselect.error) {
+    border-color: #ff5630;
+    background: #2a1a1a;
+  }
+
+  .fieldWrapper :global(.dropdown) {
+    background: #1a1a2e;
+    border-color: #3a3a5a;
+  }
+
+  .fieldWrapper :global(.dropdown)::-webkit-scrollbar-track {
+    background: #1a1a2e;
+  }
+
+  .fieldWrapper :global(.dropdown)::-webkit-scrollbar-thumb {
+    background: #3a3a5a;
+  }
+
+  .fieldWrapper :global(.dropdown)::-webkit-scrollbar-thumb:hover {
+    background: #5a5a7a;
+  }
+
+  .fieldWrapper :global(.search) {
+    background: #1a1a2e;
+    border-bottom-color: #3a3a5a;
+    color: #e0e0e0;
+  }
+
+  .fieldWrapper :global(.search):focus {
+    border-bottom-color: #4a7acc;
+  }
+
+  .fieldWrapper :global(.option):hover {
+    background: #2a2a4a;
+  }
+
+  .fieldWrapper :global(.option.selected) {
+    background: #1a2a4a;
+  }
+
+  .fieldWrapper :global(.tag) {
+    background: linear-gradient(135deg, #1a2a4a 0%, #1a3a5a 100%);
+    color: #6a9aec;
+  }
+
+  .fieldWrapper :global(.placeholder) {
+    color: #6a6a8a;
+  }
+
+  .fieldWrapper :global(.arrow) {
+    color: #6a6a8a;
+  }
+
+  .fieldWrapper :global(.noOptions) {
+    color: #6a6a8a;
+  }
+
+  .noAssigneesWarning {
+    background: #2a2a1a;
+    border-left-color: #ffab00;
+    color: #ffcc44;
+  }
+}

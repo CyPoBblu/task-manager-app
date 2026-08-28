@@ -1,0 +1,629 @@
+/* ===== ОСНОВНОЙ КОНТЕЙНЕР ===== */
+.dashboard {
+  padding: 24px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* ===== ЗАГОЛОВОК ===== */
+.header {
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 600;
+  color: #172b4d;
+  margin: 0;
+}
+
+.subtitle {
+  color: #5e6c84;
+  font-size: 16px;
+  margin: 4px 0 0;
+}
+
+/* ===== ИНФОРМАЦИЯ О ПОЛЬЗОВАТЕЛЕ ===== */
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  background: #ffffff;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.userAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #0052cc;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.userDetails {
+  flex: 1;
+}
+
+.userName {
+  font-weight: 600;
+  font-size: 18px;
+  color: #172b4d;
+}
+
+.userRole {
+  font-size: 14px;
+  color: #5e6c84;
+}
+
+/* ===== ФИЛЬТРЫ ===== */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 16px 24px;
+  background: #ffffff;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.filterGroup {
+  flex: 1;
+  min-width: 180px;
+}
+
+.filterButtons {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.assigneeSelect {
+  min-width: 160px;
+}
+
+.searchInput {
+  width: 100%;
+}
+
+/* ===== СПРИНТ ===== */
+.sprintSummary {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.sprintHeader {
+  margin-bottom: 24px;
+}
+
+.sprintName {
+  font-size: 20px;
+  font-weight: 600;
+  color: #172b4d;
+  margin: 0;
+}
+
+.sprintGoal {
+  color: #5e6c84;
+  margin: 4px 0;
+  font-size: 16px;
+}
+
+.sprintMeta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.sprintStatus {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #e3fcef;
+  color: #36b37e;
+}
+
+.sprintDates {
+  color: #5e6c84;
+  font-size: 14px;
+}
+
+.sprintStats {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.statLabel {
+  font-size: 12px;
+  color: #5e6c84;
+  font-weight: 500;
+}
+
+.statValue {
+  font-size: 20px;
+  font-weight: 600;
+  color: #172b4d;
+}
+
+.progressWrapper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.progressBar {
+  flex: 1;
+  height: 8px;
+  background: #f0f2f5;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: #0052cc;
+  border-radius: 4px;
+  transition: width 0.25s ease;
+}
+
+.progressValue {
+  font-weight: 600;
+  min-width: 40px;
+  text-align: right;
+}
+
+/* ===== БЫСТРАЯ СТАТИСТИКА ===== */
+.quickStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #dfe1e6;
+}
+
+.quickStat {
+  text-align: center;
+  padding: 8px;
+  background: #f4f5f7;
+  border-radius: 4px;
+}
+
+.quickStatLabel {
+  display: block;
+  font-size: 12px;
+  color: #5e6c84;
+}
+
+.quickStatValue {
+  font-size: 20px;
+  font-weight: 600;
+  color: #172b4d;
+}
+
+/* ===== ВКЛАДКИ ===== */
+.tabsWrapper {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.tabsHeader {
+  display: flex;
+  border-bottom: 1px solid #dfe1e6;
+  background: #ffffff;
+}
+
+.tabButton {
+  padding: 16px 24px;
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 500;
+  color: #5e6c84;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+  flex: 1;
+  text-align: center;
+}
+
+.tabButton:hover {
+  background: #f4f5f7;
+  color: #172b4d;
+}
+
+.tabButtonActive {
+  color: #0052cc;
+}
+
+.tabButtonActive::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #0052cc;
+}
+
+.tabsContent {
+  padding: 16px;
+}
+
+/* ===== ТАБЛИЦА ===== */
+.taskTable {
+  overflow-x: auto;
+  border-radius: 6px;
+  border: 2px solid #172b4d;
+  background: #ffffff;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  border: 2px solid #172b4d;
+}
+
+.tableHeader {
+  background: #f0f2f5 !important;
+  color: #172b4d !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 10px 16px !important;
+  text-align: left;
+  border: 1px solid #172b4d !important;
+  border-top: none !important;
+  white-space: nowrap;
+}
+
+.tableHeaderFirst {
+  border-left: none !important;
+}
+
+.tableHeaderLast {
+  border-right: none !important;
+}
+
+.tableCell {
+  padding: 10px 16px !important;
+  border: 1px solid #172b4d !important;
+  vertical-align: middle;
+  background: #ffffff;
+}
+
+.tableCellFirst {
+  border-left: none !important;
+}
+
+.tableCellLast {
+  border-right: none !important;
+}
+
+.tableRow {
+  transition: background 0.15s ease;
+}
+
+.tableRow:hover .tableCell {
+  background: #f4f5f7 !important;
+}
+
+.tableRow:last-child .tableCell {
+  border-bottom: none !important;
+}
+
+.taskId {
+  font-weight: 600;
+  color: #0052cc;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.taskTitle {
+  color: #172b4d;
+  font-weight: 500;
+}
+
+.priorityBadge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: white;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.statusBadge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: white;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.assigneeCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.assigneeAvatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e6edfc;
+  color: #0052cc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.authorName {
+  color: #172b4d;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.emptyText {
+  text-align: center;
+  color: #5e6c84;
+  padding: 32px !important;
+}
+
+/* ===== ВЫПОЛНЕННЫЕ ЗАДАЧИ ===== */
+.completedSection {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.sectionTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #172b4d;
+  margin: 0 0 16px;
+}
+
+.completedList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.completedCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+  border: 1px solid #dfe1e6;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.completedTaskId {
+  min-width: 60px;
+  font-weight: 600;
+  color: #0052cc;
+}
+
+.completedTaskTitle {
+  flex: 1;
+  color: #172b4d;
+}
+
+.completedAssignee {
+  color: #5e6c84;
+}
+
+.completedDate {
+  color: #b3bac5;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 32px;
+  color: #5e6c84;
+}
+
+/* ===== ГРАФИК ===== */
+.chartSection {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== ЗАГРУЗКА И ОШИБКИ ===== */
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 16px;
+  color: #5e6c84;
+}
+
+.errorContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: 32px;
+  text-align: center;
+  gap: 16px;
+}
+
+.errorIcon {
+  font-size: 48px;
+}
+
+.errorActions {
+  display: flex;
+  gap: 16px;
+}
+
+.retryButton {
+  padding: 8px 24px;
+  background: #ffffff;
+  color: #172b4d;
+  border: 1px solid #dfe1e6;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.retryButton:hover {
+  background: #f4f5f7;
+}
+
+.retryButtonPrimary {
+  background: #0052cc !important;
+  color: white !important;
+  border-color: #0052cc !important;
+}
+
+.retryButtonPrimary:hover {
+  background: #0065ff !important;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 1024px) {
+  .sprintStats {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .quickStats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 12px;
+  }
+  
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+  }
+  
+  .filterGroup {
+    min-width: unset;
+    width: 100%;
+  }
+  
+  .filterButtons {
+    justify-content: center;
+  }
+  
+  .sprintStats {
+    grid-template-columns: 1fr;
+  }
+  
+  .quickStats {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .tabButton {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+  
+  .table {
+    font-size: 12px;
+    min-width: 600px;
+  }
+  
+  .tableHeader,
+  .tableCell {
+    padding: 6px 10px !important;
+  }
+  
+  .completedCard {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard {
+    padding: 8px;
+  }
+  
+  .userInfo {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+  }
+  
+  .sprintStats {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  
+  .quickStats {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  
+  .tabButton {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  
+  .tableHeader,
+  .tableCell {
+    padding: 4px 6px !important;
+    font-size: 11px !important;
+  }
+  
+  .priorityBadge,
+  .statusBadge {
+    padding: 2px 8px;
+    font-size: 10px;
+  }
+  
+  .completedCard {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}

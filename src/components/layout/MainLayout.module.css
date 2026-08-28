@@ -1,0 +1,121 @@
+/* ===== ОСНОВНОЙ МАКЕТ ===== */
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f4f5f7;
+}
+
+/* ===== ОБЕРТКА КОНТЕНТА ===== */
+.contentWrapper {
+  display: flex;
+  flex: 1;
+  margin-top: 120px; /* 64px (header) + 56px (navbar) */
+  min-height: calc(100vh - 120px);
+  padding: 0 24px;
+}
+
+/* ===== ОСНОВНОЙ КОНТЕНТ ===== */
+.mainContent {
+  flex: 1;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  overflow-y: auto;
+  min-height: calc(100vh - 168px); /* 120px + 48px (padding) */
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ===== СКРОЛЛ ===== */
+.mainContent::-webkit-scrollbar {
+  width: 6px;
+}
+
+.mainContent::-webkit-scrollbar-track {
+  background: #f4f5f7;
+  border-radius: 3px;
+}
+
+.mainContent::-webkit-scrollbar-thumb {
+  background: #b3bac5;
+  border-radius: 3px;
+}
+
+.mainContent::-webkit-scrollbar-thumb:hover {
+  background: #5e6c84;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+
+/* Планшеты */
+@media (max-width: 1024px) {
+  .contentWrapper {
+    margin-top: 106px; /* 56px (header) + 50px (navbar) */
+    min-height: calc(100vh - 106px);
+    padding: 0 16px;
+  }
+  
+  .mainContent {
+    padding: 20px;
+    min-height: calc(100vh - 146px);
+    border-radius: 8px;
+  }
+}
+
+/* Мобильные устройства */
+@media (max-width: 768px) {
+  .contentWrapper {
+    margin-top: 100px; /* 56px (header) + 44px (navbar) */
+    min-height: calc(100vh - 100px);
+    padding: 0 12px;
+  }
+  
+  .mainContent {
+    padding: 16px;
+    min-height: calc(100vh - 132px);
+    border-radius: 6px;
+    box-shadow: none;
+  }
+}
+
+/* Маленькие мобильные устройства */
+@media (max-width: 480px) {
+  .contentWrapper {
+    margin-top: 90px; /* 50px (header) + 40px (navbar) */
+    min-height: calc(100vh - 90px);
+    padding: 0 8px;
+  }
+  
+  .mainContent {
+    padding: 12px;
+    min-height: calc(100vh - 114px);
+    border-radius: 4px;
+  }
+}
+
+/* ===== ТЕМНАЯ ТЕМА ===== */
+@media (prefers-color-scheme: dark) {
+  .layout {
+    background: #12121e;
+  }
+  
+  .mainContent {
+    background: #1a1a2e;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+  
+  .mainContent::-webkit-scrollbar-track {
+    background: #1a1a2e;
+  }
+  
+  .mainContent::-webkit-scrollbar-thumb {
+    background: #3a3a5a;
+  }
+  
+  .mainContent::-webkit-scrollbar-thumb:hover {
+    background: #5a5a7a;
+  }
+}

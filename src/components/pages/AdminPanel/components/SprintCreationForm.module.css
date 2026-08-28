@@ -1,0 +1,201 @@
+/* ===== ФОРМА ===== */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fieldHint {
+  font-size: 12px;
+  color: #5e6c84;
+  text-align: right;
+  margin-top: 4px;
+}
+
+/* ===== ДАТЫ ===== */
+.dateFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.dateField {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== ДЛИТЕЛЬНОСТЬ ===== */
+.durationField {
+  padding: 16px;
+  background: #f4f5f7;
+  border-radius: 6px;
+  border: 1px solid #dfe1e6;
+}
+
+.durationLabel {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #172b4d;
+  margin-bottom: 8px;
+}
+
+.durationDisplay {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.durationValue {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.durationValue.valid {
+  color: #36b37e;
+}
+
+.durationValue.invalid {
+  color: #b3bac5;
+}
+
+.durationHint {
+  font-size: 13px;
+  color: #5e6c84;
+}
+
+.availableDays {
+  font-size: 13px;
+  color: #0052cc;
+  font-weight: 500;
+}
+
+.durationWarning {
+  font-size: 13px;
+  color: #ff5630;
+  font-weight: 500;
+}
+
+/* ===== ПРЕДПРОСМОТР ===== */
+.sprintPreview {
+  padding: 16px;
+  background: #e6edfc;
+  border-radius: 6px;
+  border: 1px solid #0052cc;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.previewTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0052cc;
+  margin: 0 0 8px;
+}
+
+.previewRow {
+  display: flex;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(0, 82, 204, 0.1);
+}
+
+.previewRow:last-child {
+  border-bottom: none;
+}
+
+.previewLabel {
+  min-width: 100px;
+  font-size: 13px;
+  color: #5e6c84;
+}
+
+.previewValue {
+  font-size: 13px;
+  color: #172b4d;
+  font-weight: 500;
+}
+
+/* ===== КНОПКИ ===== */
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid #dfe1e6;
+}
+
+.submitButton {
+  min-width: 200px;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+
+/* Планшеты */
+@media (max-width: 1024px) {
+  .dateFields {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+}
+
+/* Мобильные устройства */
+@media (max-width: 768px) {
+  .dateFields {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .formActions {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .formActions button {
+    width: 100%;
+  }
+  
+  .submitButton {
+    min-width: unset;
+  }
+  
+  .previewRow {
+    flex-direction: column;
+    gap: 2px;
+  }
+  
+  .previewLabel {
+    min-width: unset;
+  }
+}
+
+/* Маленькие мобильные устройства */
+@media (max-width: 480px) {
+  .durationField {
+    padding: 12px;
+  }
+  
+  .durationValue {
+    font-size: 16px;
+  }
+  
+  .sprintPreview {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,261 @@
+/* ===== НАВИГАЦИОННАЯ ПАНЕЛЬ ===== */
+.navbar {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: #ffffff;
+  border-bottom: 1px solid #dfe1e6;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* ===== КОНТЕЙНЕР ===== */
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+}
+
+/* ===== ССЫЛКИ ===== */
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 20px;
+  border-radius: 8px;
+  color: #5e6c84;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+  height: 40px;
+  border: 1px solid transparent;
+}
+
+.navLink:hover {
+  background: #f4f5f7;
+  color: #172b4d;
+  border-color: #dfe1e6;
+  transform: translateY(-1px);
+}
+
+.navLink.active {
+  background: linear-gradient(135deg, #e6edfc 0%, #f0f5ff 100%);
+  color: #0052cc;
+  font-weight: 600;
+  border-color: #0052cc;
+  box-shadow: 0 2px 8px rgba(0, 82, 204, 0.15);
+}
+
+.navLink.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 20%;
+  right: 20%;
+  height: 3px;
+  background: #0052cc;
+  border-radius: 3px 3px 0 0;
+}
+
+/* ===== ИКОНКИ ===== */
+.icon {
+  font-size: 20px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.navLink.active .icon {
+  transform: scale(1.1);
+}
+
+/* ===== КОНТЕНТ ССЫЛКИ ===== */
+.linkContent {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 500;
+  color: inherit;
+}
+
+.navLink.active .label {
+  color: #0052cc;
+}
+
+.description {
+  font-size: 10px;
+  color: #b3bac5;
+}
+
+.navLink.active .description {
+  color: #6a9aec;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+
+/* Планшеты */
+@media (max-width: 1024px) {
+  .navbar {
+    height: 50px;
+    top: 56px;
+  }
+  
+  .container {
+    padding: 0 16px;
+    gap: 4px;
+  }
+  
+  .navLink {
+    padding: 6px 14px;
+    gap: 10px;
+    height: 36px;
+  }
+  
+  .icon {
+    font-size: 18px;
+  }
+  
+  .label {
+    font-size: 13px;
+  }
+  
+  .description {
+    font-size: 9px;
+  }
+}
+
+/* Мобильные устройства */
+@media (max-width: 768px) {
+  .navbar {
+    height: 44px;
+    top: 56px;
+  }
+  
+  .container {
+    padding: 0 12px;
+    gap: 2px;
+    justify-content: center;
+  }
+  
+  .navLink {
+    padding: 4px 12px;
+    gap: 6px;
+    height: 34px;
+    border-radius: 6px;
+  }
+  
+  .icon {
+    font-size: 16px;
+  }
+  
+  .linkContent {
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+  }
+  
+  .label {
+    font-size: 12px;
+  }
+  
+  .description {
+    display: none;
+  }
+  
+  .navLink.active::after {
+    left: 10%;
+    right: 10%;
+    height: 2px;
+  }
+}
+
+/* Маленькие мобильные устройства */
+@media (max-width: 480px) {
+  .navbar {
+    height: 40px;
+    top: 50px;
+  }
+  
+  .container {
+    padding: 0 8px;
+    gap: 2px;
+  }
+  
+  .navLink {
+    padding: 4px 10px;
+    gap: 4px;
+    height: 30px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+  
+  .icon {
+    font-size: 14px;
+  }
+  
+  .label {
+    font-size: 11px;
+  }
+  
+  .navLink.active::after {
+    height: 2px;
+    left: 5%;
+    right: 5%;
+  }
+}
+
+/* ===== ТЕМНАЯ ТЕМА ===== */
+@media (prefers-color-scheme: dark) {
+  .navbar {
+    background: #1a1a2e;
+    border-bottom-color: #2a2a4a;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  .navLink {
+    color: #8a8aaa;
+  }
+  
+  .navLink:hover {
+    background: #2a2a4a;
+    color: #e0e0e0;
+    border-color: #3a3a5a;
+  }
+  
+  .navLink.active {
+    background: linear-gradient(135deg, #1a2a4a 0%, #1a3a5a 100%);
+    color: #4a7acc;
+    border-color: #4a7acc;
+    box-shadow: 0 2px 8px rgba(74, 122, 204, 0.2);
+  }
+  
+  .navLink.active::after {
+    background: #4a7acc;
+  }
+  
+  .navLink.active .label {
+    color: #4a7acc;
+  }
+  
+  .description {
+    color: #6a6a8a;
+  }
+  
+  .navLink.active .description {
+    color: #6a9aec;
+  }
+}

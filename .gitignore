@@ -1,0 +1,71 @@
+# ===== ЗАВИСИМОСТИ =====
+/node_modules
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# ===== СБОРКА =====
+/build
+/dist
+/build-ssr
+/*.local
+
+# ===== ЛОГИ =====
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ===== СРЕДА =====
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ===== РЕДАКТОРЫ =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.editorconfig
+
+# ===== ТЕСТЫ =====
+/coverage
+/.nyc_output
+*.lcov
+
+# ===== ВРЕМЕННЫЕ ФАЙЛЫ =====
+*.tmp
+*.temp
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
+.output/
+
+# ===== РАЗНОЕ =====
+*.log
+*.pid
+*.seed
+*.pid.lock
+*.tgz
+*.gz
+*.rar
+*.7z
+*.zip
+*.tar
+
+# ===== REACT =====
+.eslintcache
+*.tsbuildinfo
+
+# ===== MISC =====
+.vercel
+.netlify
+.storybook-static
+*.tsbuildinfo

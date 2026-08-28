@@ -1,0 +1,179 @@
+/* ===== ОСНОВНОЙ КОНТЕЙНЕР ===== */
+.usersInfo {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md) var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Компактный вариант для страницы входа */
+.usersInfo.compact {
+  padding: var(--spacing-sm) var(--spacing-md);
+  margin-bottom: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.usersInfo.compact .usersHeader {
+  margin-bottom: var(--spacing-sm);
+}
+
+.usersInfo.compact .usersGrid {
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xs);
+}
+
+.usersInfo.compact .userCard {
+  padding: var(--spacing-xs) var(--spacing-sm);
+}
+
+.usersInfo.compact .userAvatarSmall {
+  width: 32px;
+  height: 32px;
+  font-size: var(--font-size-md);
+}
+
+.usersInfo.compact .userNameSmall {
+  font-size: var(--font-size-sm);
+}
+
+.usersInfo.compact .userEmail,
+.usersInfo.compact .userPassword,
+.usersInfo.compact .userPosition,
+.usersInfo.compact .userDepartment {
+  font-size: var(--font-size-sm);
+}
+
+/* ===== ЗАГОЛОВОК ===== */
+.usersHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.usersTitle {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.usersCount {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+/* ===== СЕТКА ПОЛЬЗОВАТЕЛЕЙ ===== */
+.usersGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-sm);
+}
+
+/* ===== КАРТОЧКА ПОЛЬЗОВАТЕЛЯ ===== */
+.userCard {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--bg-primary);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.userCard:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.userCard.current {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  border-width: 2px;
+}
+
+/* ===== АВАТАР ===== */
+.userAvatarSmall {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: var(--font-size-lg);
+  flex-shrink: 0;
+}
+
+/* ===== ДАННЫЕ ПОЛЬЗОВАТЕЛЯ ===== */
+.userData {
+  flex: 1;
+  min-width: 0;
+}
+
+.userNameSmall {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: var(--font-size-md);
+}
+
+.youBadge {
+  font-weight: 400;
+  color: var(--primary);
+  font-size: var(--font-size-sm);
+}
+
+.userEmail {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.userPassword {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  font-family: monospace;
+}
+
+.userPosition {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.userDepartment {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+}
+
+/* ===== БЕЙДЖИ ===== */
+.currentBadge {
+  padding: 2px 10px;
+  background: var(--primary);
+  color: white;
+  border-radius: 12px;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 768px) {
+  .usersInfo {
+    padding: var(--spacing-md);
+  }
+  
+  .usersHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+  }
+  
+  .usersGrid {
+    grid-template-columns: 1fr;
+  }
+}

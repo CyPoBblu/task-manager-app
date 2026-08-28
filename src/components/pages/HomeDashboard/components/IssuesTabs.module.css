@@ -1,0 +1,174 @@
+.tabs {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.tabHeader {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+}
+
+.tabButton {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: none;
+  background: transparent;
+  font-size: var(--font-size-md);
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+  flex: 1;
+  text-align: center;
+}
+
+.tabButton:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.tabButton.active {
+  color: var(--primary);
+  background: transparent;
+}
+
+.tabButton.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--primary);
+}
+
+.tabContent {
+  padding: var(--spacing-md);
+}
+
+.taskList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.taskCard {
+  padding: var(--spacing-md);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.taskCard:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.taskHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+}
+
+.taskId {
+  font-weight: 600;
+  color: var(--primary);
+  font-size: var(--font-size-sm);
+  min-width: 60px;
+}
+
+.taskTitle {
+  flex: 1;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.priority {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+.priority.high {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.priority.medium {
+  background: var(--warning-light);
+  color: #b38600;
+}
+
+.priority.low {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.priority.default {
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+}
+
+.taskMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  flex-wrap: wrap;
+}
+
+.status {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--bg-hover);
+}
+
+.detailsButton {
+  margin-left: auto;
+  padding: 4px 12px;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--primary);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.detailsButton:hover {
+  background: var(--primary-light);
+  border-color: var(--primary);
+}
+
+.empty {
+  padding: var(--spacing-xl);
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .tabButton {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-sm);
+  }
+  
+  .taskHeader {
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+  }
+  
+  .taskMeta {
+    gap: var(--spacing-sm);
+  }
+  
+  .detailsButton {
+    margin-left: 0;
+    width: 100%;
+  }
+}

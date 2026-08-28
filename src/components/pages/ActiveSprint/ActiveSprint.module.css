@@ -1,0 +1,436 @@
+/* ===== ОСНОВНОЙ КОНТЕЙНЕР ===== */
+.sprintPage {
+  padding: 24px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* ===== ЗАГОЛОВОК ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.headerLeft {
+  flex: 1;
+  min-width: 200px;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 600;
+  color: #172b4d;
+  margin: 0 0 8px;
+}
+
+.sprintInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sprintName {
+  font-size: 18px;
+  font-weight: 500;
+  color: #172b4d;
+}
+
+.sprintStatus {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.sprintStatusActive {
+  background: #e3fcef;
+  color: #36b37e;
+}
+
+.sprintDates {
+  color: #5e6c84;
+  font-size: 14px;
+}
+
+.sprintProgress {
+  color: #5e6c84;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.sprintTimeRemaining {
+  color: #5e6c84;
+  font-size: 14px;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+}
+
+.filterSelect {
+  min-width: 180px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ===== СТАТИСТИКА ===== */
+.statsBar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.statBox {
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.statLabel {
+  display: block;
+  font-size: 12px;
+  color: #5e6c84;
+  margin-bottom: 4px;
+}
+
+.statNumber {
+  font-size: 24px;
+  font-weight: 600;
+  color: #172b4d;
+}
+
+/* ===== ДОСКА ===== */
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  min-height: 500px;
+}
+
+/* ===== КОЛОНКА ===== */
+.column {
+  background: #f4f5f7;
+  border-radius: 8px;
+  padding: 8px;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid transparent;
+  transition: border-color 0.15s ease;
+}
+
+.column.draggingOver {
+  border-color: #0052cc;
+  background: #e6edfc;
+}
+
+.columnHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 8px 16px;
+  font-weight: 600;
+  color: #5e6c84;
+  border-bottom: 2px solid #dfe1e6;
+}
+
+.columnTitle {
+  font-size: 14px;
+}
+
+.columnCount {
+  background: #ffffff;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.columnContent {
+  flex: 1;
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 100px;
+}
+
+/* ===== КАРТОЧКА ЗАДАЧИ ===== */
+.card {
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 12px 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border: 1px solid #dfe1e6;
+  transition: all 0.15s ease;
+  cursor: grab;
+}
+
+.card:hover {
+  border-color: #0052cc;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.card.dragging {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  transform: rotate(2deg);
+  border-color: #0052cc;
+  cursor: grabbing;
+}
+
+/* Заголовок карточки (ID + приоритет) */
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.cardId {
+  font-size: 12px;
+  font-weight: 600;
+  color: #0052cc;
+}
+
+.cardPriority {
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 500;
+  color: white;
+}
+
+/* Заголовок задачи */
+.cardTitle {
+  font-size: 14px;
+  font-weight: 500;
+  color: #172b4d;
+  margin-bottom: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Подзаголовок задачи */
+.cardSubtitle {
+  font-size: 12px;
+  color: #5e6c84;
+  margin-bottom: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+
+/* Метаданные (исполнитель + время) */
+.cardMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #5e6c84;
+  padding-top: 6px;
+  border-top: 1px solid #f0f2f5;
+}
+
+.cardAssignee {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cardTime {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Наблюдатели */
+.cardWatchers {
+  font-size: 11px;
+  color: #5e6c84;
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid #f0f2f5;
+}
+
+/* ===== ПУСТАЯ КОЛОНКА ===== */
+.emptyColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  color: #b3bac5;
+  gap: 8px;
+}
+
+.emptyIcon {
+  font-size: 32px;
+  opacity: 0.5;
+}
+
+.emptyText {
+  font-size: 12px;
+}
+
+/* ===== ЗАГРУЗКА И ОШИБКИ ===== */
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 16px;
+  color: #5e6c84;
+}
+
+.errorContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: 32px;
+  text-align: center;
+  gap: 16px;
+}
+
+.errorIcon {
+  font-size: 48px;
+}
+
+.errorActions {
+  display: flex;
+  gap: 16px;
+}
+
+.retryButton {
+  padding: 8px 24px;
+  background: #ffffff;
+  color: #172b4d;
+  border: 1px solid #dfe1e6;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.retryButton:hover {
+  background: #f4f5f7;
+}
+
+.retryButtonPrimary {
+  background: #0052cc !important;
+  color: white !important;
+  border-color: #0052cc !important;
+}
+
+.retryButtonPrimary:hover {
+  background: #0065ff !important;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+
+/* Планшеты */
+@media (max-width: 1024px) {
+  .board {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .statsBar {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Мобильные устройства */
+@media (max-width: 768px) {
+  .sprintPage {
+    padding: 12px;
+  }
+  
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .headerRight {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .filters {
+    width: 100%;
+  }
+  
+  .filterSelect {
+    width: 100%;
+  }
+  
+  .actions {
+    width: 100%;
+  }
+  
+  .actions button {
+    flex: 1;
+  }
+  
+  .board {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .statsBar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .sprintInfo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+/* Маленькие мобильные устройства */
+@media (max-width: 480px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+  
+  .statsBar {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .statNumber {
+    font-size: 18px;
+  }
+  
+  .card {
+    padding: 10px 12px;
+  }
+  
+  .cardTitle {
+    font-size: 13px;
+  }
+}

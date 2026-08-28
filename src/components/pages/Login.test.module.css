@@ -1,0 +1,331 @@
+/* ===== ОСНОВНОЙ КОНТЕЙНЕР ===== */
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+/* ===== ЗАГОЛОВОК ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #dfe1e6;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #172b4d;
+  margin: 0;
+}
+
+.badge {
+  padding: 2px 12px;
+  background: #e6edfc;
+  color: #0052cc;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ===== ОБЕРТКА ТАБЛИЦЫ ===== */
+.tableWrapper {
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 450px;
+  border-radius: 6px;
+  border: 2px solid #172b4d;
+  background: #ffffff;
+}
+
+/* ===== ТАБЛИЦА ===== */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 650px;
+  border: 2px solid #172b4d;
+}
+
+/* ===== ЗАГОЛОВКИ ТАБЛИЦЫ ===== */
+.table thead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tableHeader {
+  background: #f0f2f5 !important;
+  color: #172b4d !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 10px 16px !important;
+  text-align: left;
+  border: 1px solid #172b4d !important;
+  border-top: none !important;
+  white-space: nowrap;
+}
+
+.tableHeader:first-child {
+  border-left: none !important;
+}
+
+.tableHeader:last-child {
+  border-right: none !important;
+}
+
+/* ===== ЯЧЕЙКИ ТАБЛИЦЫ ===== */
+.tableCell {
+  padding: 10px 16px !important;
+  border: 1px solid #172b4d !important;
+  vertical-align: middle;
+  background: #ffffff;
+}
+
+.tableCell:first-child {
+  border-left: none !important;
+}
+
+.tableCell:last-child {
+  border-right: none !important;
+}
+
+/* ===== СТРОКА ПОЛЬЗОВАТЕЛЯ ===== */
+.userRow {
+  transition: background 0.15s ease;
+}
+
+.userRow:hover .tableCell {
+  background: #f4f5f7 !important;
+}
+
+.userRow:last-child .tableCell {
+  border-bottom: none !important;
+}
+
+/* ===== ЯЧЕЙКА С ПОЛЬЗОВАТЕЛЕМ ===== */
+.userCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 120px;
+}
+
+.userAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #0052cc;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.userName {
+  font-weight: 500;
+  color: #172b4d;
+  white-space: nowrap;
+}
+
+/* ===== ДОЛЖНОСТЬ ===== */
+.userPosition {
+  color: #172b4d;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* ===== EMAIL ===== */
+.userEmail {
+  color: #5e6c84;
+  font-size: 14px;
+  min-width: 140px;
+}
+
+/* ===== ПАРОЛЬ ===== */
+.userPassword code {
+  background: #f4f5f7;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 14px;
+  color: #172b4d;
+  border: 1px solid #dfe1e6;
+}
+
+/* ===== ДЕЙСТВИЯ ===== */
+.userActions {
+  white-space: nowrap;
+  padding: 6px 8px;
+}
+
+.btnLogin {
+  min-width: 72px;
+}
+
+.btnLogin:hover {
+  transform: scale(1.05);
+}
+
+.btnFill {
+  min-width: 80px;
+}
+
+.btnFill:hover {
+  transform: scale(1.05);
+}
+
+/* ===== ПОДВАЛ ===== */
+.footer {
+  margin-top: 16px;
+  padding-top: 8px;
+  border-top: 1px solid #dfe1e6;
+}
+
+.hint {
+  font-size: 14px;
+  color: #5e6c84;
+}
+
+.hint strong {
+  color: #172b4d;
+}
+
+/* ===== СОСТОЯНИЕ ЗАГРУЗКИ ===== */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  gap: 16px;
+  color: #5e6c84;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #dfe1e6;
+  border-top-color: #0052cc;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== ПУСТОЕ СОСТОЯНИЕ ===== */
+.empty {
+  padding: 32px;
+  text-align: center;
+  color: #5e6c84;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 1024px) {
+  .tableWrapper {
+    max-height: 350px;
+  }
+  
+  .table {
+    font-size: 14px;
+    min-width: 550px;
+  }
+  
+  .userEmail {
+    min-width: 100px;
+  }
+  
+  .btnLogin,
+  .btnFill {
+    min-width: 60px;
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .tableWrapper {
+    max-height: 300px;
+  }
+  
+  .table {
+    min-width: 500px;
+    font-size: 12px;
+  }
+  
+  .tableHeader,
+  .tableCell {
+    padding: 6px 10px !important;
+  }
+  
+  .userCell {
+    min-width: 80px;
+  }
+  
+  .userAvatar {
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+  
+  .userEmail {
+    min-width: 80px;
+    font-size: 12px;
+  }
+  
+  .userPosition {
+    font-size: 12px;
+  }
+  
+  .userPassword code {
+    font-size: 12px;
+    padding: 1px 6px;
+  }
+  
+  .btnLogin,
+  .btnFill {
+    min-width: 50px;
+    font-size: 11px;
+    padding: 2px 6px;
+  }
+  
+  .hint {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tableWrapper {
+    max-height: 250px;
+  }
+  
+  .table {
+    min-width: 450px;
+  }
+  
+  .tableHeader,
+  .tableCell {
+    padding: 4px 6px !important;
+  }
+  
+  .btnLogin,
+  .btnFill {
+    min-width: 40px;
+    font-size: 10px;
+    padding: 2px 4px;
+  }
+}
